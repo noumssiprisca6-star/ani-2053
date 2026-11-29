@@ -134,7 +134,7 @@ std::vector<int> run_tests(const Faults& faults) {
             failed.push_back(4);
         }
         c.touch();
-        if (c.tick(0)) {
+        if (!c.tick(0)) {
             failed.push_back(5);
         }
     }
