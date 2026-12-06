@@ -2,12 +2,9 @@
 #include <string>
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
-
     int n = 0;
     if (!(std::cin >> n)) {
-        return 1;
+        return 0;
     }
 
     long long descendre = 0;
@@ -17,30 +14,30 @@ int main() {
 
     for (int i = 0; i < n; ++i) {
         std::string nom;
-        std::string kw_droit, dr;
-        std::string kw_temoin, te;
-        std::string kw_genre, g;
-        std::string kw_correction;
+        std::string k_dr, dr;
+        std::string k_te, te;
+        std::string k_g, g;
+        std::string k_c;
         long long c = 0;
-        std::string kw_livraison;
+        std::string k_l;
         long long l = 0;
-        std::string kw_fichiers;
+        std::string k_f;
         long long f = 0;
-        std::string kw_commentaire, co;
-        std::string kw_reversible, rv;
-        std::string kw_retrait, rt;
+        std::string k_co, co;
+        std::string k_rv, rv;
+        std::string k_rt, rt;
 
         if (!(std::cin >> nom
-                      >> kw_droit >> dr
-                      >> kw_temoin >> te
-                      >> kw_genre >> g
-                      >> kw_correction >> c
-                      >> kw_livraison >> l
-                      >> kw_fichiers >> f
-                      >> kw_commentaire >> co
-                      >> kw_reversible >> rv
-                      >> kw_retrait >> rt)) {
-            return 1;
+                      >> k_dr >> dr
+                      >> k_te >> te
+                      >> k_g >> g
+                      >> k_c >> c
+                      >> k_l >> l
+                      >> k_f >> f
+                      >> k_co >> co
+                      >> k_rv >> rv
+                      >> k_rt >> rt)) {
+            break;
         }
 
         std::string decision;
@@ -58,23 +55,19 @@ int main() {
 
         if (decision == "CONTOURNER" || decision == "CONTOURNER_ET_TICKET") {
             ++contourner;
-
-            std::string qualite;
             if (co == "NON") {
-                qualite = "SILENCIEUX";
+                std::cout << " SILENCIEUX";
             } else if (f > 1 || rv == "NON") {
-                qualite = "DEUXIEME_COUCHE";
+                std::cout << " DEUXIEME_COUCHE";
             } else if (rt == "NON") {
-                qualite = "SANS_RETRAIT";
+                std::cout << " SANS_RETRAIT";
             } else {
-                qualite = "HONNETE";
+                std::cout << " HONNETE";
                 ++honnetes;
             }
-
-            std::cout << ' ' << qualite;
         } else if (decision == "DESCENDRE") {
             ++descendre;
-        } else if (decision == "CHERCHER") {
+        } else {
             ++chercher;
         }
 
